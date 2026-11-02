@@ -12,20 +12,11 @@ announcements** congratulate riders in chat when something happens to them (a le
 celebrate ride milestones at a moment you choose. All scored values are reported to two decimal
 places.
 
-> [!IMPORTANT]
-> **Sending chat requires Sauce's Game Connection to be enabled — which effectively means you can't
-> also run the Zwift Companion app.** Announcing standings, winners, and jokes in-game rides the same
-> command channel as Sauce's camera control, so it only works when **Game Connection** is turned on
-> in Sauce (**Settings ▸ General**, restart required). Zwift allows just **one** companion connection
-> per rider, so if the **Zwift Companion app** is running it holds that slot and Sauce can never
-> connect — close Companion before starting Sauce. Reading data (the leaderboard and standings) works
-> without it; only outgoing chat needs it. See [Sending chat needs Sauce's Game
-> Connection](#sending-chat-needs-sauces-game-connection) for the full details.
-
 ## Install
 
-Sauce loads mods as unpacked folders inside its **SauceMods** directory. Most users want a released
-version (below); developers hacking on the mod can symlink the repo instead.
+Sauce loads mods as unpacked folders inside its **SauceMods** directory, so installing means unzipping
+a release there. (Developers hacking on the mod: see [Install for
+development](#development-install-from-source).)
 
 ### Install a released version (recommended)
 
@@ -51,18 +42,15 @@ version (below); developers hacking on the mod can symlink the repo instead.
 5. **Upgrading later:** delete the old `SauceMods\ride-leader-games\` folder, unzip the new release
    in its place, and restart Sauce.
 
-### Install for development
-
-To hack on the mod, clone this repo somewhere outside SauceMods and let the included script create a
-directory junction from SauceMods into your working copy (so edits are picked up live):
-
-```
-git clone https://github.com/PaulCurtis5227/ride-leader-games.git
-cd ride-leader-games
-npm run dev-link      # junctions SauceMods\ride-leader-games → this repo
-```
-
-Then in Sauce: **Settings → Mods**, enable *Ride Leader Games*, and restart Sauce.
+> [!IMPORTANT]
+> **Sending chat requires Sauce's Game Connection to be enabled — which effectively means you can't
+> also run the Zwift Companion app.** Announcing standings, winners, and jokes in-game rides the same
+> command channel as Sauce's camera control, so it only works when **Game Connection** is turned on
+> in Sauce (**Settings ▸ General**, restart required). Zwift allows just **one** companion connection
+> per rider, so if the **Zwift Companion app** is running it holds that slot and Sauce can never
+> connect — close Companion before starting Sauce. Reading data (the leaderboard and standings) works
+> without it; only outgoing chat needs it. See [Sending chat needs Sauce's Game
+> Connection](#sending-chat-needs-sauces-game-connection) for the full details.
 
 ### After installing
 
@@ -392,6 +380,20 @@ so you can preview a joke without posting it.
 - **The ledger lives in this Sauce profile's local storage.** It isn't synced anywhere, so use
   **Settings ▸ Rider history ▸ Export history** to back it up or move it to another machine.
 - The Control window logs carry-forwards, list saturation, leader-visibility gaps, and large per-tick `gapDistance` jumps, and can **export** the full session (JSON + CSV) for offline analysis of intersection behavior.
+
+## Development: install from source
+
+Only for hacking on the mod — to use it, follow [Install](#install). Clone this repo somewhere
+outside SauceMods and let the included script create a directory junction from SauceMods into your
+working copy (so edits are picked up live):
+
+```
+git clone https://github.com/PaulCurtis5227/ride-leader-games.git
+cd ride-leader-games
+npm run dev-link      # junctions SauceMods\ride-leader-games → this repo
+```
+
+Then in Sauce: **Settings → Mods**, enable *Ride Leader Games*, and restart Sauce.
 
 ## Development: record & replay real rides
 
