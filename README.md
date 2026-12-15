@@ -42,6 +42,8 @@ development](#development-install-from-source).)
 5. **Upgrading later:** delete the old `SauceMods\ride-leader-games\` folder, unzip the new release
    in its place, and restart Sauce.
 
+What's new in each release, and in our other mods: [caffecter.com/news.html](https://www.caffecter.com/news.html).
+
 > [!IMPORTANT]
 > **Sending chat requires Sauce's Game Connection to be enabled — which effectively means you can't
 > also run the Zwift Companion app.** Announcing standings, winners, and jokes in-game rides the same
