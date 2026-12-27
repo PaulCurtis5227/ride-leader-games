@@ -40,3 +40,23 @@ Each score is reported for the whole ride and its best 1, 5 and 20 minutes, like
   nearly stops beyond that.
 - On roads Sauce has no map for (Watopia's new roads, October 2026) every `gapDistance` is exactly 0. Any distance
   game needs to handle that (EfficiencyMeter `pages/road-gaps.mjs` rebuilds gaps from road completion).
+
+## Another idea, not a game: a "Pace check" button (2026-12-26)
+
+Riders often say in chat that a ride goes faster than advertised, many of them from the second pack. The user's first
+thought was to watch chat for that and queue up a reply. The button is the tamer version. **Not built; wait until a real
+ride leader asks for it, and ask the user first.**
+
+- **The leader presses it.** Nothing listens to chat, and nothing is sent on its own.
+- **It says what the ride is doing**, from the riders nearby: the leader's and the front group's W/kg over the last
+  5 minutes, against the advertised pace (a setting the leader types in). For example: "Front group: 2.2 W/kg over the
+  last 5 min, as advertised. Behind us? Smaller group, less draft: sit 2-4 m off a wheel with 3 riders ahead."
+- **The message goes to the Review queue**, whatever the send mode: the leader reads it, edits it and sends it.
+- **When the leader is the one over the pace, only the leader is told** ("you're at 2.6, advertised 2.2"), with no chat
+  message. This may be the most useful part: it stops the complaint before it starts.
+- No names and no links in the message.
+- Average over flat road only: on a climb everyone's W/kg goes up and the number says nothing about the pace.
+- `nearby` holds about 100 riders around the watched rider, so a second pack far back may not be in it. Say nothing about
+  a group that can't be seen.
+- Why the second pack pays more: https://www.caffecter.com/ride-pace.html (being light, a slow bike and a TT bike, which
+  gets no draft, cost extra too).
